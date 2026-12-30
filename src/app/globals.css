@@ -2,25 +2,357 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --brand-blue: #0e7fc0;
+  --brand-blue-bright: #3aa9e8;
+  --brand-blue-soft: #eef7fd;
+  --brand-green: #2c9b38;
+  --brand-green-bright: #6bc445;
+  --brand-green-soft: #eef9ef;
+  --brand-sun: #f6c90e;
+  --surface-muted: #f6f9fc;
+  --border-subtle: #e2e8f0;
+  --text-muted: #475569;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-bright: var(--brand-blue-bright);
+  --color-brand-blue-soft: var(--brand-blue-soft);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-bright: var(--brand-green-bright);
+  --color-brand-green-soft: var(--brand-green-soft);
+  --color-brand-sun: var(--brand-sun);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-muted: var(--text-muted);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2.5px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Subtle dot-grid surface texture matching travel map feel */
+.bg-travel-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(14, 127, 192, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Smooth hero crossfade + gentle ken burns */
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.hero-slide-active {
+  animation: kenBurns 8s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-active {
+    animation: none;
+  }
+}
+
+/* Visually hidden helper for screen reader announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Form validation after interaction (:user-invalid + fallback) */
+.field-error {
+  display: none;
+  color: #b91c1c;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  margin-top: 0.35rem;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+:is(input, select, textarea):user-valid:not(:placeholder-shown) {
+  border-color: #16a34a;
+}
+
+/* Accessible native <details> accordion with smooth animated disclosure */
+.faq-accordion details {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-accordion details[open] {
+  border-color: #7dd3fc;
+  box-shadow: 0 10px 28px -18px rgba(14, 127, 192, 0.35);
+}
+
+.faq-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.125rem 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion summary::before {
+  content: "";
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #0e7fc0;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  rotate: -90deg;
+}
+
+.faq-accordion details[open] > summary::before {
+  rotate: 0deg;
+  background-color: #2c9b38;
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion summary::before {
+    transition: rotate 0.2s ease, background-color 0.2s ease;
+  }
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Native <dialog> modal scroll containment & crisp backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100dvw - 2rem);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Responsive data table using container queries */
+.rates-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 1.25rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.rates-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  --label-1: "Vehicle";
+  --label-2: "Seating";
+  --label-3: "Category";
+  --label-4: "Non-AC Rate";
+  --label-5: "AC Rate";
+  --label-6: "Action";
+}
+
+.rates-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.rates-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .rates-table,
+  .rates-table thead,
+  .rates-table tbody,
+  .rates-table tr,
+  .rates-table th,
+  .rates-table td {
+    display: block;
+  }
+
+  .rates-table thead {
+    display: none;
+  }
+
+  .rates-table tbody tr {
+    margin: 0.875rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.1);
+  }
+
+  .rates-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: linear-gradient(90deg, #eef7fd 0%, #eef9ef 100%);
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+
+  .rates-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: right;
+  }
+
+  .rates-table tbody td:last-child {
+    border-bottom: none;
+    justify-content: stretch;
+  }
+
+  .rates-table td:nth-child(2)::before {
+    content: var(--label-2);
+    font-weight: 600;
+    color: #475569;
+  }
+  .rates-table td:nth-child(3)::before {
+    content: var(--label-3);
+    font-weight: 600;
+    color: #475569;
+  }
+  .rates-table td:nth-child(4)::before {
+    content: var(--label-4);
+    font-weight: 600;
+    color: #475569;
+  }
+  .rates-table td:nth-child(5)::before {
+    content: var(--label-5);
+    font-weight: 600;
+    color: #475569;
+  }
+}
+
+/* Soft floating animation for WhatsApp button */
+@keyframes subtlePulse {
+  0%, 100% {
+    box-shadow: 0 12px 28px -6px rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 0 14px 32px -6px rgba(37, 211, 102, 0.55), 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-float-btn {
+  animation: subtlePulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float-btn {
+    animation: none;
+  }
+}
+
+/* Scroll reveal transition */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal-ready .reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

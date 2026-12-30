@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Patra-Tour-and-Travel
 
-## Getting Started
+Premium, responsive car rental, taxi booking, and tour & travel website for **Patra Tour & Travel** (Baruna, Rajkanika, Kendrapara, Odisha – 754227).
 
-First, run the development server:
+Built with **Next.js** and **Tailwind CSS** with direct WhatsApp booking integration (`6370962431`).
+
+## Features
+
+- Automatic hero image slider with quick online booking form
+- Complete fleet showcase with exact Non-AC & AC per-kilometre rates (Swift Dzire, Ertiga, Innova, Bolero, WagonR, and 17 / 20 / 25-Seater Tempo Travellers)
+- All 12 travel & transportation service sections
+- Functional online booking form generating a pre-filled WhatsApp confirmation message
+- Filterable vehicle & route gallery with lightbox preview
+- About Us, honest Customer Feedback section, FAQ accordion, and Contact page with Google Maps integration
+- Floating WhatsApp booking button on every page
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
