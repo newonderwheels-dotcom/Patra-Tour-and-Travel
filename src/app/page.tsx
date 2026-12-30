@@ -5,6 +5,7 @@ import FleetSection from "@/components/FleetSection";
 import ServicesSection from "@/components/ServicesSection";
 import AboutHighlight from "@/components/AboutHighlight";
 import GallerySection from "@/components/GallerySection";
+import OdishaDestinationsSection from "@/components/OdishaDestinationsSection";
 import FeedbackSection from "@/components/FeedbackSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
@@ -44,6 +45,7 @@ export default function HomePage() {
       <ServicesSection />
       <AboutHighlight />
       <GallerySection />
+      <OdishaDestinationsSection />
       <FeedbackSection />
       <FaqSection />
       <ContactSection />
