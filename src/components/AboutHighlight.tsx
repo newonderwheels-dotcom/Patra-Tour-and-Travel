@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck, Wallet, Smartphone, Smile, ArrowRight, MapPin } from "lucide-react";
+import { ShieldCheck, Wallet, Smartphone, Smile, ArrowRight, MapPin, User } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business";
 
 const PILLARS = [
@@ -98,6 +98,17 @@ export default function AboutHighlight({ showLink = true }: { showLink?: boolean
               We focus on comfortable AC and Non-AC vehicles, honest per-kilometre pricing, easy
               online booking via WhatsApp, and attentive customer care from pickup to destination.
             </p>
+            <div className="mt-5 inline-flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm shadow-xs">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#eef7fd] text-[#0e7fc0]">
+                <User className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="text-slate-500">Owner: </span>
+                <strong className="font-display font-bold text-slate-900">
+                  Asish Kumar Patra
+                </strong>
+              </span>
+            </div>
 
             {/* 4 Pillars */}
             <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">

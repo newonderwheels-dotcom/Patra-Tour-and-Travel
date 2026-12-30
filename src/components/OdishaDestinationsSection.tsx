@@ -118,6 +118,46 @@ const DESTINATIONS: DestinationItem[] = [
     description:
       "Famous ‘vanishing sea’ beach where the tide recedes kilometres out, revealing mirror-like sands.",
   },
+  {
+    id: "deomali-hills",
+    name: "Deomali Hills",
+    location: "Koraput District, Odisha",
+    category: "Nature & Hills",
+    image: "/images/destinations/deomali-hills.jpg",
+    alt: "Panoramic view of misty green Deomali Hills mountain peaks under a blue sky in Koraput, Odisha",
+    description:
+      "Odisha’s highest mountain peak in the Eastern Ghats, famed for sweeping valley views, rolling clouds, and crisp hill air.",
+  },
+  {
+    id: "kolab-dam",
+    name: "Kolab Dam",
+    location: "Koraput District, Odisha",
+    category: "Nature & Hills",
+    image: "/images/destinations/kolab-dam.jpg",
+    alt: "Upper Kolab Dam wall and landscaped green garden against hills in Koraput, Odisha",
+    description:
+      "Scenic reservoir and landscaped garden set beside green hills, a popular Koraput spot for calm waterside views.",
+  },
+  {
+    id: "rani-duduma-waterfall",
+    name: "Rani Duduma Waterfall",
+    location: "Nandapur, Koraput District, Odisha",
+    category: "Nature & Hills",
+    image: "/images/destinations/rani-duduma-waterfall.jpg",
+    alt: "Rani Duduma Waterfall cascading over rugged rock cliffs surrounded by greenery in Koraput, Odisha",
+    description:
+      "Picturesque forest waterfall tumbling down rocky cliffs in the serene hills of Koraput.",
+  },
+  {
+    id: "damanjodi-hanuman-temple",
+    name: "Damanjodi Hanuman Temple",
+    location: "Damanjodi, Koraput District, Odisha",
+    category: "Heritage & Temples",
+    image: "/images/destinations/damanjodi-hanuman-temple.jpg",
+    alt: "Illuminated towering Lord Hanuman statue at Damanjodi Hanuman Temple in Koraput, Odisha",
+    description:
+      "Revered pilgrimage landmark in Damanjodi known for its towering Lord Hanuman statue and vibrant temple grounds.",
+  },
 ];
 
 type DestinationFilter = "All" | DestinationItem["category"];
@@ -224,7 +264,7 @@ export default function OdishaDestinationsSection() {
                         : "border border-slate-200 bg-white text-slate-700 hover:border-[#0e7fc0]/40 hover:text-[#0e7fc0]"
                     }`}
                   >
-                    {cat === "All" ? "All (10)" : cat}
+                    {cat === "All" ? `All (${DESTINATIONS.length})` : cat}
                   </button>
                 );
               }
